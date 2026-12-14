@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0f766e">
   <title>RandLink · Split view</title>
   
-  <!-- Manifest and Icons (Cleaned up duplicates) -->
-  <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <!-- Manifest and Icons -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,6 @@
       font-size: 18px;
     }
 
-    /* two column grid – top aligned */
     .double-column {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -219,7 +218,6 @@
     }
     .offline-pill.show { display: inline-block; }
 
-    /* moved inside the right card as the first element */
     .bank-section-title {
       font-size: 13px;
       font-weight: 700;
@@ -316,10 +314,7 @@
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
   </header>
 
-  <!-- TWO COLUMN LAYOUT: both columns start with a card at the same top edge -->
   <div class="double-column">
-
-    <!-- LEFT COLUMN: Converter (red box in reference) -->
     <div>
       <div class="card" style="margin-bottom:0;">
         <span class="field-label">Foreign Currency</span>
@@ -360,9 +355,6 @@
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: Money In The Bank (yellow box in reference)
-         The title is now INSIDE the card as the first element, so the card top
-         aligns perfectly with the left column's first card. -->
     <div>
       <div class="card" style="margin-bottom:0;">
         <div class="bank-section-title">Money In The Bank</div>
@@ -386,8 +378,7 @@
         </div>
       </div>
     </div>
-
-  </div> <!-- end double-column -->
+  </div>
 
   <footer>Rate data cached for offline use · <span>Vuja Tsoaela</span></footer>
 </div>
@@ -636,10 +627,10 @@
     if (navigator.onLine) fetchRates(false);
   })();
 
-  // Standard Service Worker Registration (Required for PWABuilder)
+  // Service Worker Registration (Fixed path)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/service-worker.js')
+      navigator.serviceWorker.register('./service-worker.js')
         .then(function(reg) { console.log('Service Worker Registered'); })
         .catch(function(err) { console.log('Service Worker Error', err); });
     });
