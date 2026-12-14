@@ -1,9 +1,12 @@
 {
-  "name": "RandLink Currency Converter",
+  "name": "RandLink",
   "short_name": "RandLink",
-  "start_url": "./index.html",
+  "id": "/Rand_Link/",
+  "description": "A simple and fast currency converter for South African Rands.",
+  "start_url": "/Rand_Link/",
+  "orientation": "portrait",
   "display": "standalone",
-  "background_color": "#0f766e",
+  "background_color": "#f4f6f5",
   "theme_color": "#0f766e",
   "icons": [
     {
