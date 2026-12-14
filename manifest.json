@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#f4f6f5",
   "theme_color": "#0f766e",
-    "screenshots": [
+  "screenshots": [
     {
       "src": "./screenshot.png",
       "sizes": "728x588",
