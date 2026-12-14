@@ -1,10 +1,10 @@
 const CACHE_NAME = 'rand-link-v1';
 const ASSETS = [
-  '/Rand_Link/',
-  '/Rand_Link/index.html',
-  '/Rand_Link/manifest.json',
-  '/Rand_Link/icon-192.png',
-  '/Rand_Link/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
