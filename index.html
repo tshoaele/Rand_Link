@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="/manifest.json">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
   <meta name="theme-color" content="#0f766e">
   <title>RandLink · Split view</title>
-  <link rel="manifest" href="manifest.json">
+  
+  <!-- Manifest and Icons (Cleaned up duplicates) -->
+  <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       --bg: #f4f6f5;
@@ -389,29 +393,6 @@
 </div>
 
 <script>
-  (function () {
-    if ("serviceWorker" in navigator) {
-      var swCode = "self.addEventListener('install', function(e){self.skipWaiting();});" +
-        "self.addEventListener('activate', function(e){self.clients.claim();});" +
-        "self.addEventListener('fetch', function(e){" +
-        "  if(e.request.method!=='GET') return;" +
-        "  e.respondWith(" +
-        "    caches.open('randlink-v1').then(function(cache){" +
-        "      return cache.match(e.request).then(function(cached){" +
-        "        var fetchPromise = fetch(e.request).then(function(res){" +
-        "          if(res && res.status===200 && e.request.url.indexOf('open.er-api.com')===-1){cache.put(e.request, res.clone());}" +
-        "          return res;" +
-        "        }).catch(function(){return cached;});" +
-        "        return cached || fetchPromise;" +
-        "      });" +
-        "    })" +
-        "  );" +
-        "});";
-      var swBlob = new Blob([swCode], { type: "application/javascript" });
-      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});
-    }
-  })();
-
   var STORAGE_KEY = "randlink_rates_v1";
   var THEME_KEY = "randlink_theme";
   var CURRENCY_NAMES = { USD: "US Dollar", GBP: "British Pound", EUR: "Euro", ZAR: "South African Rand" };
@@ -654,11 +635,13 @@
     renderBank();
     if (navigator.onLine) fetchRates(false);
   })();
-</script>
-  <script>
+
+  // Standard Service Worker Registration (Required for PWABuilder)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/service-worker.js');
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(function(reg) { console.log('Service Worker Registered'); })
+        .catch(function(err) { console.log('Service Worker Error', err); });
     });
   }
 </script>
